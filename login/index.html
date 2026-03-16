@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login PPDB</title>
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { font-family: "Open Sans", sans-serif; }
+.navbar-glass {
+    background: rgba(255,255,255,0.9) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+}
+.btn-gradient-dark {
+    background: linear-gradient(195deg, #42424a, #191919);
+    color: white; border: none; border-radius: 0.5rem;
+    padding: 0.5rem 1.25rem; font-size: 0.875rem;
+    transition: all 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+.btn-gradient-dark:hover { box-shadow: 0 7px 14px rgba(0,0,0,0.3); transform: translateY(-1px); color:white; }
+.btn-gradient-info {
+    background: linear-gradient(195deg, #49a3f1, #1A73E8);
+    color: white; border: none; border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem; font-size: 0.875rem;
+    transition: all 0.3s; box-shadow: 0 4px 6px rgba(26,115,232,0.4);
+}
+.btn-gradient-info:hover { box-shadow: 0 7px 14px rgba(26,115,232,0.5); transform: translateY(-1px); color:white; }
+.text-gradient-info { 
+    background: linear-gradient(195deg, #49a3f1, #1A73E8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.card-plain { background: transparent; box-shadow: none; }
+.demo-badge {
+    position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999;
+    background: #FFB703; color: #1a1a1a;
+    padding: 0.5rem 1.2rem; border-radius: 9999px;
+    font-size: 0.8rem; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.timeline-step {
+    width: 2rem; height: 2rem; border-radius: 50%;
+    background: #E2E2E2; display: flex; align-items: center;
+    justify-content: center; font-weight: 700; font-size: 0.85rem;
+    flex-shrink: 0; margin-right: 1rem; color: #344767;
+}
+.timeline-block { display: flex; align-items: flex-start; margin-bottom: 1rem; }
+.timeline-content { border-radius: 0.5rem; padding: 1rem 1.25rem; flex: 1; }
+.timeline-content.now {
+    background: linear-gradient(to right, #6dd5ed, #2193b0);
+    color: white !important;
+}
+.timeline-content.notnow {
+    background: linear-gradient(to right, #434343, #000000);
+    color: white !important;
+}
+.timeline-content.done {
+    background: linear-gradient(195deg, #66BB6A, #43A047);
+    color: white !important;
+}
+
+.page-header { min-height:100vh; display:flex; align-items:center; padding-top:6rem; }
+.oblique { position:absolute; top:0; right:0; width:50%; overflow:hidden; height:100%; }
+.oblique-image {
+    position:absolute; top:0; right:0; width:110%;
+    height:100%; background-size:cover; background-position:center;
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+</style>
+</head>
+<body>
+
+<div class="container position-sticky z-index-sticky top-0" style="z-index:100;">
+    <div class="row">
+        <div class="col-12">
+            <nav class="navbar navbar-expand-lg navbar-glass top-0 py-2 px-4 rounded-3 my-3 mx-3 shadow position-absolute start-0 end-0" style="z-index:100;">
+                <a class="navbar-brand font-weight-bolder" href="../index.html" style="font-weight:700;font-size:1rem;">
+                    SMA IT Luqman Al Hakim
+                </a>
+                <button class="navbar-toggler shadow-none ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navigation">
+                    <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+                <a class="nav-link me-2" href="https://www.smaitluqmanalhakimtegal.sch.id" target="_blank">
+                    <i class="fa fa-user opacity-6 text-dark me-1"></i> Profil Sekolah
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link me-2" href="../login/index.html">
+                    <i class="fas fa-key opacity-6 text-dark me-1"></i> Sign In
+                </a>
+            </li>
+            </ul>
+            <ul class="navbar-nav d-lg-block d-none">
+            <li class="nav-item">
+                <a href="../register/index.html" class="btn btn-sm btn-round mb-0 me-1 btn-gradient-dark">Daftar</a>
+            </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </div>
+</div>
+<main class="main-content mt-0">
+    <section>
+        <div class="page-header" style="height:100vh;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">
+                        <div class="card card-plain mt-5">
+                            <div class="card-header pb-0 text-left bg-transparent">
+                                <h3 class="font-weight-bolder text-gradient-info" style="font-weight:700;">Login PPDB</h3>
+                                <p class="mb-0" style="color:#67748e;">Silahkan Login untuk melanjutkan PPDB</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="alert" style="background:#fff3cd;border:1px solid #ffc107;border-radius:0.5rem;padding:0.75rem 1rem;font-size:0.85rem;color:#664d03;margin-bottom:1rem;">
+                                    &#9888; Demo showcase &mdash; form tidak aktif
+                                </div>
+                                <label style="font-size:0.875rem;font-weight:600;color:#344767;">Username</label>
+                                <div class="mb-3 mt-1">
+                                    <input type="text" class="form-control" placeholder="Username" style="border:1.5px solid #d2d6da;border-radius:0.5rem;">
+                                </div>
+                                <label style="font-size:0.875rem;font-weight:600;color:#344767;">Password</label>
+                                <div class="mb-3 mt-1">
+                                    <input type="password" class="form-control" placeholder="Password" style="border:1.5px solid #d2d6da;border-radius:0.5rem;">
+                                </div>
+                                <div class="text-center">
+                                    <a href="../dashboard/index.html" class="btn btn-gradient-info w-100 mt-4 mb-0">Login &rarr; (Demo)</a>
+                                </div>
+                            </div>
+                            <div class="card-footer text-center pt-0 px-lg-2 px-1">
+                                <p class="mb-4" style="font-size:0.875rem;">
+                                    Belum melakukan pendaftaran awal?
+                                    <a href="../register/index.html" class="font-weight-bold" style="background:linear-gradient(195deg,#49a3f1,#1A73E8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;">Daftar</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="oblique">
+                            <div class="oblique-image" style="background-image:url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1200&q=80');"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div class="demo-badge">&#127979; Portfolio Demo</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body></html>

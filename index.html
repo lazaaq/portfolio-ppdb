@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPDB SMAIT Luqman Al Hakim</title>
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { font-family: "Open Sans", sans-serif; }
+.navbar-glass {
+    background: rgba(255,255,255,0.9) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+}
+.btn-gradient-dark {
+    background: linear-gradient(195deg, #42424a, #191919);
+    color: white; border: none; border-radius: 0.5rem;
+    padding: 0.5rem 1.25rem; font-size: 0.875rem;
+    transition: all 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+.btn-gradient-dark:hover { box-shadow: 0 7px 14px rgba(0,0,0,0.3); transform: translateY(-1px); color:white; }
+.btn-gradient-info {
+    background: linear-gradient(195deg, #49a3f1, #1A73E8);
+    color: white; border: none; border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem; font-size: 0.875rem;
+    transition: all 0.3s; box-shadow: 0 4px 6px rgba(26,115,232,0.4);
+}
+.btn-gradient-info:hover { box-shadow: 0 7px 14px rgba(26,115,232,0.5); transform: translateY(-1px); color:white; }
+.text-gradient-info { 
+    background: linear-gradient(195deg, #49a3f1, #1A73E8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.card-plain { background: transparent; box-shadow: none; }
+.demo-badge {
+    position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999;
+    background: #FFB703; color: #1a1a1a;
+    padding: 0.5rem 1.2rem; border-radius: 9999px;
+    font-size: 0.8rem; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.timeline-step {
+    width: 2rem; height: 2rem; border-radius: 50%;
+    background: #E2E2E2; display: flex; align-items: center;
+    justify-content: center; font-weight: 700; font-size: 0.85rem;
+    flex-shrink: 0; margin-right: 1rem; color: #344767;
+}
+.timeline-block { display: flex; align-items: flex-start; margin-bottom: 1rem; }
+.timeline-content { border-radius: 0.5rem; padding: 1rem 1.25rem; flex: 1; }
+.timeline-content.now {
+    background: linear-gradient(to right, #6dd5ed, #2193b0);
+    color: white !important;
+}
+.timeline-content.notnow {
+    background: linear-gradient(to right, #434343, #000000);
+    color: white !important;
+}
+.timeline-content.done {
+    background: linear-gradient(195deg, #66BB6A, #43A047);
+    color: white !important;
+}
+
+.content {
+    height: 100vh;
+    background-image: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1600&q=80');
+    background-size: cover; background-position: center; background-attachment: fixed;
+    display: flex; align-items: center;
+}
+.content::before {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 0;
+}
+.content .container { position: relative; z-index: 1; }
+.content .judul { font-weight: 700; font-size: 3rem; color: white; }
+.content .subjudul { font-weight: 700; font-size: 1.5rem; color: white; }
+.content .deskripsi { font-weight: 500; color: rgba(255,255,255,0.85); }
+.content hr { border-color: rgba(255,255,255,0.4); }
+.btn-ppdb { background-color: #FFB703; color: black; font-weight: 600;
+    border: none; padding: 0.65rem 1.75rem; border-radius: 0.5rem;
+    transition: all 0.2s; }
+.btn-ppdb:hover { background-color: #e0a702; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(255,183,3,0.5); }
+
+</style>
+</head>
+<body>
+
+<div class="container position-sticky z-index-sticky top-0" style="z-index:100;">
+    <div class="row">
+        <div class="col-12">
+            <nav class="navbar navbar-expand-lg navbar-glass top-0 py-2 px-4 rounded-3 my-3 mx-3 shadow position-absolute start-0 end-0" style="z-index:100;">
+                <a class="navbar-brand font-weight-bolder" href="index.html" style="font-weight:700;font-size:1rem;">
+                    SMA IT Luqman Al Hakim
+                </a>
+                <button class="navbar-toggler shadow-none ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navigation">
+                    <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+                <a class="nav-link me-2" href="https://www.smaitluqmanalhakimtegal.sch.id" target="_blank">
+                    <i class="fa fa-user opacity-6 text-dark me-1"></i> Profil Sekolah
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link me-2" href="login/index.html">
+                    <i class="fas fa-key opacity-6 text-dark me-1"></i> Sign In
+                </a>
+            </li>
+            </ul>
+            <ul class="navbar-nav d-lg-block d-none">
+            <li class="nav-item">
+                <a href="register/index.html" class="btn btn-sm btn-round mb-0 me-1 btn-gradient-dark">Daftar</a>
+            </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </div>
+</div>
+<div class="content" style="position:relative;">
+    <div class="container">
+        <div class="head text-center">
+            <div class="judul">Penerimaan Peserta Didik Baru</div>
+            <div class="subjudul mt-2">SMAIT Luqman Al Hakim</div>
+            <hr class="my-3" style="width:200px;margin:0 auto;border-color:rgba(255,255,255,0.5);">
+            <p class="deskripsi mb-4">Tahun Ajaran 2024/2025 &mdash; Slawi, Tegal, Jawa Tengah</p>
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a href="register/index.html" class="btn btn-ppdb">
+                    <i class="fas fa-clipboard-list me-2"></i>Info &amp; Daftar
+                </a>
+                <a href="login/index.html" class="btn btn-outline-light">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login PPDB
+                </a>
+            </div>
+            <div class="mt-4">
+                <a href="https://api.whatsapp.com/send?phone=6281227504373" target="_blank"
+                   class="text-white text-decoration-none d-inline-flex align-items-center gap-2 px-3 py-2"
+                   style="border:2px solid white;border-radius:8px;background:rgba(255,255,255,0.15);backdrop-filter:blur(4px);">
+                    <i class="fab fa-whatsapp fa-lg"></i>
+                    <span>Contact Person</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="demo-badge">&#127979; Portfolio Demo</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body></html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar PPDB SMAIT</title>
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body { font-family: "Open Sans", sans-serif; }
+.navbar-glass {
+    background: rgba(255,255,255,0.9) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+}
+.btn-gradient-dark {
+    background: linear-gradient(195deg, #42424a, #191919);
+    color: white; border: none; border-radius: 0.5rem;
+    padding: 0.5rem 1.25rem; font-size: 0.875rem;
+    transition: all 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+.btn-gradient-dark:hover { box-shadow: 0 7px 14px rgba(0,0,0,0.3); transform: translateY(-1px); color:white; }
+.btn-gradient-info {
+    background: linear-gradient(195deg, #49a3f1, #1A73E8);
+    color: white; border: none; border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem; font-size: 0.875rem;
+    transition: all 0.3s; box-shadow: 0 4px 6px rgba(26,115,232,0.4);
+}
+.btn-gradient-info:hover { box-shadow: 0 7px 14px rgba(26,115,232,0.5); transform: translateY(-1px); color:white; }
+.text-gradient-info { 
+    background: linear-gradient(195deg, #49a3f1, #1A73E8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.card-plain { background: transparent; box-shadow: none; }
+.demo-badge {
+    position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999;
+    background: #FFB703; color: #1a1a1a;
+    padding: 0.5rem 1.2rem; border-radius: 9999px;
+    font-size: 0.8rem; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.timeline-step {
+    width: 2rem; height: 2rem; border-radius: 50%;
+    background: #E2E2E2; display: flex; align-items: center;
+    justify-content: center; font-weight: 700; font-size: 0.85rem;
+    flex-shrink: 0; margin-right: 1rem; color: #344767;
+}
+.timeline-block { display: flex; align-items: flex-start; margin-bottom: 1rem; }
+.timeline-content { border-radius: 0.5rem; padding: 1rem 1.25rem; flex: 1; }
+.timeline-content.now {
+    background: linear-gradient(to right, #6dd5ed, #2193b0);
+    color: white !important;
+}
+.timeline-content.notnow {
+    background: linear-gradient(to right, #434343, #000000);
+    color: white !important;
+}
+.timeline-content.done {
+    background: linear-gradient(195deg, #66BB6A, #43A047);
+    color: white !important;
+}
+
+.form { margin-top: 5rem; margin-bottom: 5rem; }
+.wrap-tabs { border-radius: 0.5rem; }
+
+</style>
+</head>
+<body>
+
+<div class="container position-sticky z-index-sticky top-0" style="z-index:100;">
+    <div class="row">
+        <div class="col-12">
+            <nav class="navbar navbar-expand-lg navbar-glass top-0 py-2 px-4 rounded-3 my-3 mx-3 shadow position-absolute start-0 end-0" style="z-index:100;">
+                <a class="navbar-brand font-weight-bolder" href="../index.html" style="font-weight:700;font-size:1rem;">
+                    SMA IT Luqman Al Hakim
+                </a>
+                <button class="navbar-toggler shadow-none ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navigation">
+                    <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+                <a class="nav-link me-2" href="https://www.smaitluqmanalhakimtegal.sch.id" target="_blank">
+                    <i class="fa fa-user opacity-6 text-dark me-1"></i> Profil Sekolah
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link me-2" href="../login/index.html">
+                    <i class="fas fa-key opacity-6 text-dark me-1"></i> Sign In
+                </a>
+            </li>
+            </ul>
+            <ul class="navbar-nav d-lg-block d-none">
+            <li class="nav-item">
+                <a href="../register/index.html" class="btn btn-sm btn-round mb-0 me-1 btn-gradient-dark">Daftar</a>
+            </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </div>
+</div>
+<section class="form">
+    <div class="container">
+        <div class="wrap-tabs bg-light pt-3 pb-4 px-3">
+            
+<div style="background:#f8f9fa;padding:0.4rem;border-radius:0.5rem;display:flex;flex-wrap:wrap;gap:0.25rem;margin-bottom:1rem;">
+    <button id="jadwal" onclick="switchTab('jadwal')" style="background:transparent;border:none;padding:0.5rem 1rem;border-radius:0.5rem;font-weight:600;font-size:0.875rem;color:#344767;cursor:pointer;transition:all 0.2s;background:#219EBC;color:white;">Jadwal Pendaftaran</button>
+    <button id="alur"   onclick="switchTab('alur')"   style="background:transparent;border:none;padding:0.5rem 1rem;border-radius:0.5rem;font-weight:600;font-size:0.875rem;color:#344767;cursor:pointer;transition:all 0.2s;">Alur Pendaftaran</button>
+    <button id="syarat" onclick="switchTab('syarat')" style="background:transparent;border:none;padding:0.5rem 1rem;border-radius:0.5rem;font-weight:600;font-size:0.875rem;color:#344767;cursor:pointer;transition:all 0.2s;">Syarat Pendaftaran</button>
+    <button id="biaya"  onclick="switchTab('biaya')"  style="background:transparent;border:none;padding:0.5rem 1rem;border-radius:0.5rem;font-weight:600;font-size:0.875rem;color:#344767;cursor:pointer;transition:all 0.2s;">Biaya Pendaftaran</button>
+    <button id="brosur" onclick="switchTab('brosur')" style="background:transparent;border:none;padding:0.5rem 1rem;border-radius:0.5rem;font-weight:600;font-size:0.875rem;color:#344767;cursor:pointer;transition:all 0.2s;">Brosur</button>
+    <button id="form"   onclick="switchTab('form')"   style="background:transparent;border:none;padding:0.5rem 1rem;border-radius:0.5rem;font-weight:600;font-size:0.875rem;color:#344767;cursor:pointer;transition:all 0.2s;">Form Pendaftaran</button>
+</div>
+<hr>
+<div id="jadwal-body" style="display:block;padding:1rem 0;">
+    <h5 style="font-weight:700;">Jadwal Pendaftaran PPDB 2024/2025</h5>
+    <table class="table table-bordered mt-3">
+        <thead class="table-info"><tr><th>Tahap</th><th>Periode</th><th>Keterangan</th></tr></thead>
+        <tbody>
+            <tr><td>Gelombang 1</td><td>1 Jan &ndash; 31 Mar 2024</td><td>Pendaftaran Awal</td></tr>
+            <tr><td>Tes Seleksi Gel. 1</td><td>10 Apr 2024</td><td>Tes Tulis &amp; Wawancara</td></tr>
+            <tr><td>Pengumuman Gel. 1</td><td>17 Apr 2024</td><td>Pengumuman Kelulusan</td></tr>
+            <tr><td>Gelombang 2</td><td>1 Apr &ndash; 31 Mei 2024</td><td>Pendaftaran Gelombang 2</td></tr>
+            <tr><td>Tes Seleksi Gel. 2</td><td>10 Jun 2024</td><td>Tes Tulis &amp; Wawancara</td></tr>
+            <tr><td>Pengumuman Gel. 2</td><td>17 Jun 2024</td><td>Pengumuman Kelulusan</td></tr>
+        </tbody>
+    </table></div><div id="alur-body" style="display:none;padding:1rem 0;">
+    <h5 style="font-weight:700;">Alur Pendaftaran PPDB</h5>
+    <div class="mt-3 d-flex flex-column gap-3">
+        <div class="d-flex gap-3 align-items-start p-3 rounded" style="background:#e8f4fd;border-left:4px solid #1A73E8;">
+            <div style="width:2rem;height:2rem;background:#1A73E8;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;flex-shrink:0;">1</div>
+            <div><strong>Isi Form Pendaftaran</strong><br><small>Lengkapi formulir pendaftaran online di halaman ini</small></div>
+        </div>
+        <div class="d-flex gap-3 align-items-start p-3 rounded" style="background:#e8f4fd;border-left:4px solid #1A73E8;">
+            <div style="width:2rem;height:2rem;background:#1A73E8;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;flex-shrink:0;">2</div>
+            <div><strong>Lakukan Pembayaran</strong><br><small>Transfer biaya pendaftaran ke rekening yang tertera</small></div>
+        </div>
+        <div class="d-flex gap-3 align-items-start p-3 rounded" style="background:#e8f4fd;border-left:4px solid #1A73E8;">
+            <div style="width:2rem;height:2rem;background:#1A73E8;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;flex-shrink:0;">3</div>
+            <div><strong>Lengkapi Berkas</strong><br><small>Upload dokumen yang diperlukan melalui dashboard</small></div>
+        </div>
+        <div class="d-flex gap-3 align-items-start p-3 rounded" style="background:#e8f4fd;border-left:4px solid #1A73E8;">
+            <div style="width:2rem;height:2rem;background:#1A73E8;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;flex-shrink:0;">4</div>
+            <div><strong>Tes Seleksi</strong><br><small>Mengikuti tes seleksi sesuai jadwal</small></div>
+        </div>
+        <div class="d-flex gap-3 align-items-start p-3 rounded" style="background:#e8f4fd;border-left:4px solid #1A73E8;">
+            <div style="width:2rem;height:2rem;background:#1A73E8;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;flex-shrink:0;">5</div>
+            <div><strong>Pengumuman &amp; Daftar Ulang</strong><br><small>Cek pengumuman kelulusan dan lakukan daftar ulang</small></div>
+        </div>
+    </div></div><div id="syarat-body" style="display:none;padding:1rem 0;">
+    <h5 style="font-weight:700;">Syarat Pendaftaran</h5>
+    <ul class="mt-3" style="line-height:2;">
+        <li>Lulusan SMP/MTs atau yang sederajat</li>
+        <li>Berusia maksimal 16 tahun pada awal tahun pelajaran baru</li>
+        <li>Memiliki Kartu Keluarga yang masih berlaku</li>
+        <li>Memiliki Akta Kelahiran</li>
+        <li>Surat Keterangan Sehat dari Dokter</li>
+        <li>Pas foto 3x4 sebanyak 4 lembar (background merah)</li>
+        <li>Fotocopy rapor SMP kelas VII &ndash; IX</li>
+        <li>Bersedia mengikuti tata tertib sekolah</li>
+    </ul></div><div id="biaya-body" style="display:none;padding:1rem 0;">
+    <h5 style="font-weight:700;">Biaya Pendaftaran</h5>
+    <table class="table table-bordered mt-3">
+        <thead class="table-warning"><tr><th>Item</th><th>Asrama/Pondok</th><th>Fullday</th></tr></thead>
+        <tbody>
+            <tr><td>Biaya Pendaftaran</td><td>Rp 300.000</td><td>Rp 300.000</td></tr>
+            <tr><td>Biaya Pembangunan</td><td>Rp 2.000.000</td><td>Rp 1.500.000</td></tr>
+            <tr><td>Seragam Sekolah</td><td>Rp 1.500.000</td><td>Rp 1.500.000</td></tr>
+            <tr><td>SPP per Bulan</td><td>Rp 850.000</td><td>Rp 650.000</td></tr>
+        </tbody>
+    </table>
+    <p style="color:#e53e3e;font-weight:600;">*Biaya dapat berubah sewaktu-waktu, hubungi admin untuk konfirmasi</p></div><div id="brosur-body" style="display:none;padding:1rem 0;">
+    <h5 style="font-weight:700;">Brosur PPDB 2024/2025</h5>
+    <div class="text-center mt-4">
+        <div style="background:linear-gradient(135deg,#2193b0,#6dd5ed);border-radius:1rem;padding:4rem 2rem;color:white;max-width:400px;margin:0 auto;">
+            <div style="font-size:3rem;">&#127979;</div>
+            <h3 style="font-weight:700;margin:1rem 0 0.5rem;">SMAIT Luqman Al Hakim</h3>
+            <p>Slawi, Tegal, Jawa Tengah</p>
+            <p style="font-size:1.1rem;font-weight:600;">PPDB 2024/2025</p>
+            <p style="opacity:0.85;">Mencetak Generasi Islami yang Berprestasi</p>
+            <a href="https://www.smaitluqmanalhakimtegal.sch.id" target="_blank" class="btn btn-light mt-2">Kunjungi Website Sekolah</a>
+        </div>
+    </div></div><div id="form-body" style="display:none;padding:1rem 0;">
+    <h5 style="font-weight:700;font-size:1.5rem;">Form Pendaftaran SMAIT Luqman Al Hakim Slawi</h5>
+    <hr>
+    <div class="alert" style="background:#fef3c7;border:1px solid #f6ad55;border-radius:0.5rem;padding:0.75rem 1rem;font-size:0.85rem;color:#92400e;">
+        &#9888; Demo showcase &mdash; form tidak aktif (backend Laravel diperlukan)
+    </div>
+    <div class="form-group row mb-3">
+    <div class="col-sm-4 d-flex align-items-center"><label style="font-weight:600;font-size:0.9rem;margin:0;">Jenis Kelamin</label></div>
+    <div class="col-sm-8">
+        <div class="d-flex gap-4">
+            <div class="form-check"><input class="form-check-input" type="radio" name="kelamin" checked><label class="form-check-label">Laki Laki</label></div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="kelamin"><label class="form-check-label">Perempuan</label></div>
+        </div>
+    </div>
+</div>
+        <div class="form-group row mb-3">
+            <div class="col-sm-4 d-flex align-items-center">
+                <label style="font-weight:600;font-size:0.9rem;margin:0;">Nama Lengkap</label>
+            </div>
+            <div class="col-sm-8">
+                <input type="text" class="form-control" placeholder="Nama Lengkap" style="border:1.5px solid #d2d6da;border-radius:0.5rem;">
+            </div>
+        </div>
+        <div class="form-group row mb-3">
+            <div class="col-sm-4 d-flex align-items-center">
+                <label style="font-weight:600;font-size:0.9rem;margin:0;">Nama Panggilan Anak</label>
+            </div>
+            <div class="col-sm-8">
+                <input type="text" class="form-control" placeholder="Nama Panggilan Anak" style="border:1.5px solid #d2d6da;border-radius:0.5rem;">
+            </div>
+        </div>
+        <div class="form-group row mb-3">
+            <div class="col-sm-4 d-flex align-items-center">
+                <label style="font-weight:600;font-size:0.9rem;margin:0;">Tempat, Tanggal Lahir</label>
+            </div>
+            <div class="col-sm-8">
+                <input type="text" class="form-control" placeholder="Tempat, Tanggal Lahir" style="border:1.5px solid #d2d6da;border-radius:0.5rem;">
+            </div>
+        </div>
+        <div class="form-group row mb-3">
+            <div class="col-sm-4 d-flex align-items-center">
+                <label style="font-weight:600;font-size:0.9rem;margin:0;">Asal Sekolah</label>
+            </div>
+            <div class="col-sm-8">
+                <input type="text" class="form-control" placeholder="Asal Sekolah" style="border:1.5px solid #d2d6da;border-radius:0.5rem;">
+            </div>
+        </div>
+        <div class="form-group row mb-3">
+            <div class="col-sm-4 d-flex align-items-center">
+                <label style="font-weight:600;font-size:0.9rem;margin:0;">Nama Ayah</label>
+            </div>
+            <div class="col-sm-8">
+                <input type="text" class="form-control" placeholder="Nama Ayah" style="border:1.5px solid #d2d6da;border-radius:0.5rem;">
+            </div>
+        </div>
+        <div class="form-group row mb-3">
+            <div class="col-sm-4 d-flex align-items-center">
+                <label style="font-weight:600;font-size:0.9rem;margin:0;">Nomor Handphone Ayah</label>
+            </div>
+            <div class="col-sm-8">
+                <input type="text" class="form-control" placeholder="Nomor Handphone Ayah" style="border:1.5px solid #d2d6da;border-radius:0.5rem;">
+            </div>
+        </div>
+        <div class="form-group row mb-3">
+            <div class="col-sm-4 d-flex align-items-center">
+                <label style="font-weight:600;font-size:0.9rem;margin:0;">Nama Ibu</label>
+            </div>
+            <div class="col-sm-8">
+                <input type="text" class="form-control" placeholder="Nama Ibu" style="border:1.5px solid #d2d6da;border-radius:0.5rem;">
+            </div>
+        </div>
+        <div class="form-group row mb-3">
+            <div class="col-sm-4 d-flex align-items-center">
+                <label style="font-weight:600;font-size:0.9rem;margin:0;">Nomor Handphone Ibu</label>
+            </div>
+            <div class="col-sm-8">
+                <input type="text" class="form-control" placeholder="Nomor Handphone Ibu" style="border:1.5px solid #d2d6da;border-radius:0.5rem;">
+            </div>
+        </div>
+        <div class="form-group row mb-3">
+            <div class="col-sm-4 d-flex align-items-center">
+                <label style="font-weight:600;font-size:0.9rem;margin:0;">Password (Untuk Login)</label>
+            </div>
+            <div class="col-sm-8">
+                <input type="text" class="form-control" placeholder="Password (Untuk Login)" style="border:1.5px solid #d2d6da;border-radius:0.5rem;">
+            </div>
+        </div><div class="form-group row mb-3">
+    <div class="col-sm-4 d-flex align-items-center"><label style="font-weight:600;font-size:0.9rem;margin:0;">Jenis Pendaftaran</label></div>
+    <div class="col-sm-8">
+        <div class="d-flex gap-4">
+            <div class="form-check"><input class="form-check-input" type="radio" name="jenis" checked><label class="form-check-label">Asrama (24jam)</label></div>
+            <div class="form-check"><input class="form-check-input" type="radio" name="jenis"><label class="form-check-label">Fullday (Laju)</label></div>
+        </div>
+    </div>
+</div>
+    <div class="text-end mt-3">
+        <button type="button" class="btn btn-gradient-info" disabled>Simpan</button>
+    </div></div>
+        </div>
+    </div>
+</section>
+
+<script>
+function switchTab(id) {
+    const tabs = ['jadwal','alur','syarat','biaya','brosur','form'];
+    tabs.forEach(function(t){
+        document.getElementById(t).classList.remove('active','btn-active');
+        document.getElementById(t+'-body').style.display = 'none';
+    });
+    document.getElementById(id).classList.add('active');
+    document.getElementById(id+'-body').style.display = 'block';
+}
+</script>
+<div class="demo-badge">&#127979; Portfolio Demo</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body></html>
